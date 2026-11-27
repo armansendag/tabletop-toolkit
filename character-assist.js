@@ -67,9 +67,52 @@ for (const id of ['roll-character', 'roll-kind', 'sides', 'count', 'bonus']) {
   $(id).addEventListener('input', renderRollCalculation);
 }
 
-function renderSheetCalculations(editor) {
-  const level = editor.querySelector('[data-key="level"]').value;
-  const dexterity = Number(editor.querySelector('[data-score="1"]').value);
-  $('sheet-calculations').textContent = 'Proficiency ' + sign(characterProficiency(level)) +
-    (dexterity >= 1 && dexterity <= 30 ? ' · Base initiative ' + sign(mod(dexterity)) + ' · Base unarmored AC ' + (10 + mod(dexterity)) : '');
+const classHitDice = new Map([
+  ['barbarian', 12],
+  ...['fighter', 'paladin', 'ranger'].map(name => [name, 10]),
+  ...['bard', 'cleric', 'druid', 'monk', 'rogue', 'warlock'].map(name => [name, 8]),
+  ...['sorcerer', 'wizard'].map(name => [name, 6])
+]);
+
+function startingHitPoints(className, level, constitution) {
+  const die = classHitDice.get(className.trim().toLowerCase());
+  if (Number(level) !== 1 || !die || !Number.isInteger(constitution) ||
+      constitution < 1 || constitution > 30) return null;
+  return die + mod(constitution);
+}
+
+function setupSheetCalculations(editor) {
+  const field = key => editor.querySelector('[data-key="' + key + '"]');
+  const level = field('level');
+  const className = field('class');
+  const max = field('max');
+  const current = field('hp');
+  const constitution = editor.querySelector('[data-score="2"]');
+  const dexterity = editor.querySelector('[data-score="1"]');
+  let fillMax = max.value === '';
+  let fillCurrent = current.value === '' && fillMax;
+
+  function update() {
+    const hp = startingHitPoints(className.value, level.value, Number(constitution.value));
+    if (fillMax) max.value = hp ?? '';
+    if (fillCurrent) current.value = hp ?? '';
+    const dex = Number(dexterity.value);
+    const notes = ['Proficiency ' + sign(characterProficiency(level.value))];
+    if (dex >= 1 && dex <= 30) {
+      notes.push('Base initiative ' + sign(mod(dex)), 'Base unarmored AC ' + (10 + mod(dex)));
+    }
+    if (hp !== null) notes.push('Level 1 starting HP ' + hp);
+    $('sheet-calculations').textContent = notes.join(' · ');
+  }
+
+  editor.oninput = event => {
+    if (event.target === max) {
+      fillMax = false;
+      if (fillCurrent) current.value = max.value;
+      fillCurrent = false;
+    }
+    if (event.target === current) fillCurrent = false;
+    update();
+  };
+  update();
 }
