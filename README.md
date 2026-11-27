@@ -18,6 +18,11 @@ If the code is still only on your computer, open the repository’s **Code** tab
 4. Have the player make a dice roll. Check that both screens show it. To test character sync, create or import a player character, select it in the lobby, and click **Request character approval**. The DM approves the request and can add the character to combat.
 5. End the lobby and host again. Check that the DM’s data survived locally, then rejoin using the new code. The DM can approve a returning character claim so it uses the saved DM copy.
 
+## DM character info and campaign maps
+
+- After approving a player’s character, click **Info** in the lobby to read the full sheet, including its backstory, abilities, attacks, and spells. The DM can also open **Info** from the character list.
+- Open **Campaign map** to switch between Brambleton and Vareth. The party starts at the Golden Stag Tavern and Inn. While hosting, choose a landmark and click **Move party here**. Approved players see the shared marker, and the location is included in the DM autosave and JSON backup.
+
 ## Autosaves and backups
 
 - The browser keeps separate workshop and DM saves. A player’s approved character is copied into their local workshop as the DM updates it.

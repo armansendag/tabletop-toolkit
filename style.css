@@ -22,3 +22,37 @@ input[type=file]{max-width:100%}
 .guide-grid a{color:var(--gold);text-underline-offset:3px}
 .backstory{display:block;min-height:14rem;resize:vertical;line-height:1.55}
 @media(max-width:650px){.guide-grid{grid-template-columns:1fr}}
+
+.map-header{justify-content:space-between}
+#map-controls{margin-bottom:14px;align-items:end}
+.map-figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.map-figure figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:10px 14px;background:#172522}
+.map-figure figcaption span{color:var(--muted)}
+#map-art{position:relative;aspect-ratio:10/7;background:#173f4b}
+#map-terrain,#map-points{position:absolute;inset:0;width:100%;height:100%}
+.map-pin{position:absolute;transform:translate(-50%,-50%);padding:3px 5px;max-width:22%;border-color:#dbc79a;border-radius:4px;background:#1c2924;color:#fff3d8;font-size:clamp(.63rem,1.45vw,.84rem);line-height:1.1;text-align:center}
+.map-pin:hover,.map-pin:focus-visible,.map-pin-party{z-index:1}
+.map-pin-party{border:2px solid #fff0a7;background:#b75a21;color:white;font-weight:700}
+.map-pin-party::before{content:'● ';color:#fff0a7}
+#party-location{color:var(--gold);font-weight:700}
+#map-detail:empty{display:none}
+#character-info{width:min(760px,calc(100% - 24px));max-height:85vh;padding:18px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+#character-info::backdrop{background:#0a100cbb}
+.info-header{justify-content:space-between}
+.info-header h2{margin:0;overflow-wrap:anywhere}
+.info-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.info-fields div{padding:8px;background:var(--bg);border-radius:6px}
+.info-fields dd{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.info-fields dt{color:var(--muted)}
+.info-fields div:has(dd){min-width:0}
+#character-info-body h3:nth-of-type(3)+.info-fields div:first-child{grid-column:1/-1}
+body:not([data-role=host]) [data-act=info]{display:none}
+
+.map-landmark-list{margin-top:12px}
+.map-landmark-list ul{columns:2;padding-left:1.4rem}
+.map-landmark-list li{margin-bottom:5px;break-inside:avoid}
+@media(max-width:540px){
+  .map-pin{width:20px;height:20px;padding:0;border-radius:50%}
+  .map-pin span{display:none}
+  .map-pin::before{content:'•';color:#fff0a7;font-size:14px}
+}
