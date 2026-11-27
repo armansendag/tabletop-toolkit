@@ -65,3 +65,5 @@ body:not([data-role=host]) [data-act=info]{display:none}
 .sheet-help p:last-child{margin-bottom:0}
 
 .combat-action-row{min-width:0;border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:12px}
+
+.spell-row{min-width:0;align-items:end;border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:10px}
