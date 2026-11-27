@@ -56,3 +56,10 @@ body:not([data-role=host]) [data-act=info]{display:none}
   .map-pin span{display:none}
   .map-pin::before{content:'•';color:#fff0a7;font-size:14px}
 }
+
+.sheet-help{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:8px}
+.sheet-help summary{cursor:pointer;font-weight:700}
+.sheet-help li{margin-bottom:7px}
+.sheet-help a{color:var(--gold)}
+.sheet-help .row{margin-top:10px}
+.sheet-help p:last-child{margin-bottom:0}
