@@ -32,6 +32,7 @@ function showCharacterInfo(character) {
     '<h3>Equipment, features and spellcasting</h3>' +
     fieldList(Object.keys(textFields).filter(key => !['name', ...quickFields, ...storyFields].includes(key))) +
     listEntries('Attacks', sheet.attacks, ['Name', 'Bonus', 'Damage', 'Range']) +
-    listEntries('Spells', sheet.spells, ['Name', 'Level', 'Effect']);
+    listEntries('Spells', sheet.spells, ['Name', 'Level', 'Effect']) +
+    listEntries('Combat abilities', characterCombatActions(sheet).slice(sheet.attacks.filter(row => String(row[0] ?? '').trim()).length).map(action => [action.name, action.mode === 'save' ? action.save + ' DC ' + action.dc : action.bonus, action.damage, action.range, action.notes]), ['Name', 'Roll', 'Damage', 'Range', 'Effect']);
   $('character-info').showModal();
 }

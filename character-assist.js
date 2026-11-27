@@ -26,6 +26,7 @@ function renderRollCharacters() {
   ).join('');
   if (characters.some(c => String(c.id) === previous)) select.value = previous;
   renderRollCalculation();
+  renderCombatActions();
 }
 
 function selectedRollModifier() {
